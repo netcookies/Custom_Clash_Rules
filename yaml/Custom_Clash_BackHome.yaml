@@ -108,6 +108,9 @@ proxy-groups:
   - name: 🚀 手动选择
     type: select
     include-all: true
+  - name: 🔒 固定代理端口
+    type: select
+    include-all: true
   - name: 🍎 苹果服务
     type: select
     proxies:
@@ -173,7 +176,7 @@ rule-providers:
     format: text
 
 rules:
-  - RULE-SET,always_proxy_ports,🚀 手动选择
+  - RULE-SET,always_proxy_ports,🔒 固定代理端口
   - RULE-SET,direct_always,🎯 全球直连
   - RULE-SET,custom_direct,🎯 全球直连
   - RULE-SET,custom_proxy,🚀 手动选择
