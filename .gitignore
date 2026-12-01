@@ -1,1 +1,14 @@
 .ace-tool/
+
+# Maestro 可重建索引与本机运行记录
+/.workflow/embedding-index.bin
+/.workflow/embedding.zvec.meta.json
+/.workflow/embedding.zvec/
+/.workflow/kg/maestro.db*
+/.workflow/kg/sync-state.json
+/.workflow/recovery/
+/.workflow/search-cache.json
+/.workflow/search-daemon.json
+/.workflow/spec-analytics.jsonl
+/.workflow/wiki-index.json
+/.workflow/wiki-index-publisher.lock
