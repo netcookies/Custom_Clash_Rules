@@ -3,7 +3,9 @@
 
 require 'yaml'
 
-config = YAML.load_file('yaml/Custom_Clash_Full.yaml')
+source = File.read('yaml/Custom_Clash_Full.yaml', encoding: 'UTF-8')
+# Psych 会把未加引号的 off 解析成布尔值。
+config = YAML.safe_load(source.sub(/^find-process-mode: off$/, 'find-process-mode: "off"'))
 home = '🏠 家中 Clash'
 direct_group = '🎯 全球直连'
 
@@ -31,5 +33,5 @@ config['proxy-groups'] = config.fetch('proxy-groups').map do |group|
 end.compact
 
 output = 'yaml/Custom_Clash_Home.yaml'
-File.write(output, YAML.dump(config))
+File.write(output, YAML.dump(config).delete_prefix("---\n"))
 puts "Generated #{output}"
