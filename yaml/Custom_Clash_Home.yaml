@@ -1,0 +1,372 @@
+---
+port: 8080
+socks-port: 1080
+mixed-port: 7890
+redir-port: 7891
+tproxy-port: 7892
+allow-lan: true
+bind-address: "*"
+mode: rule
+log-level: warning
+external-controller: 0.0.0.0:9090
+find-process-mode: false
+unified-delay: true
+tcp-concurrent: true
+keep-alive-idle: 600
+keep-alive-interval: 15
+external-ui: ui
+external-ui-url: https://cdn.gh-proxy.org/https://github.com/Zephyruso/zashboard/releases/latest/download/dist.zip
+geodata-mode: false
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geoip: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat
+  geosite: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat
+  mmdb: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country-lite.mmdb
+  asn: https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/GeoLite2-ASN.mmdb
+tun:
+  stack: mixed
+  auto-route: true
+  auto-detect-interface: true
+  strict-route: false
+  mtu: 9000
+  gso: true
+  gso-max-size: 65536
+  dns-hijack:
+  - any:53
+  - tcp://any:53
+dns:
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - derp.nznd.org
+  - "+.lan"
+  - "+.local"
+  - GEOSITE:cn
+  - GEOSITE:connectivity-check
+  - GEOSITE:private
+  - guzzoni.apple.com
+  - "+.guzzoni.apple.com"
+  - "+.siri.apple.com"
+  - dejavu.apple.com
+  - sequoia.apple.com
+  - "+.smoot.apple.com"
+  - "+.push.apple.com"
+  - gspe1-ssl.ls.apple.com
+  - "+.issuer.apple.com"
+  - "+.ropes.apple.com"
+  - mask-api.icloud.com
+  - mask.icloud.com
+  - mask-h2.icloud.com
+  - "+.app.apple.com"
+  - "+.apple-relay.apple.com"
+  - "+.apple-relay.cloudflare.com"
+  - "+.apple-relay.fastly-edge.com"
+  - "+.apple-relay.akamaized.net"
+  fake-ip-filter-mode: blacklist
+  use-system-hosts: true
+  use-hosts: true
+  default-nameserver:
+  - 223.5.5.5
+  - 223.6.6.6
+  proxy-server-nameserver:
+  - 223.5.5.5
+  - 223.6.6.6
+  direct-nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - https://doh.360.cn/dns-query
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  - https://doh.360.cn/dns-query
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: true
+    TLS:
+      ports:
+      - 443
+      - 8443
+    QUIC:
+      ports:
+      - 443
+      - 8443
+profile:
+  store-selected: true
+  store-fake-ip: true
+proxy-groups:
+- name: "\U0001F680 手动选择"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F512 固定代理端口"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+- name: "\U0001F4AC 即时通讯"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F310 社交媒体"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F680 GitHub"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F916 ChatGPT"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F916 Copilot"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F916 AI服务"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3B6 TikTok"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F4F9 YouTube"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3A5 Netflix"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3A5 DisneyPlus"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3A5 HBO"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3A5 PrimeVideo"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3A5 AppleTV+"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3A5 Emby"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3BB Spotify"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F4FA Bahamut"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F30E 国外媒体"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F6D2 国外电商"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F4E2 谷歌FCM"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F1EC 谷歌服务"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F34E Apple 智能"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F34E 苹果服务"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F3E0 家中 Clash"
+- name: Ⓜ️ 微软服务
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F3E0 家中 Clash"
+- name: "\U0001F3AE 游戏平台"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F3E0 家中 Clash"
+- name: "\U0001F3AE Steam"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F3E0 家中 Clash"
+- name: "\U0001F680 测速工具"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F3E0 家中 Clash"
+- name: "\U0001F41F 漏网之鱼"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+- name: "\U0001F3AF 全球直连"
+  type: select
+  proxies:
+  - DIRECT
+- name: "\U0001F338 红杏影视"
+  type: select
+  proxies:
+  - "\U0001F3E0 家中 Clash"
+  - DIRECT
+rule-providers:
+  appleflow-siri-direct:
+    type: http
+    behavior: classical
+    path: "./ruleset/appleflow-siri-direct.yaml"
+    url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Siri-Direct.yaml
+    interval: 86400
+    format: yaml
+  appleflow-pcc:
+    type: http
+    behavior: classical
+    path: "./ruleset/appleflow-pcc.yaml"
+    url: https://raw.githubusercontent.com/Kianuni/AppleFlow/main/rules/clash/Apple-PCC.yaml
+    interval: 86400
+    format: yaml
+  always_proxy_ports:
+    type: http
+    behavior: classical
+    path: "./ruleset/always_proxy_ports.yaml"
+    url: https://hk.gh-proxy.org/raw.githubusercontent.com/netcookies/Custom_Clash_Rules/main/rules/Always_Proxy_Ports.list
+    interval: 28800
+    format: text
+  direct_always:
+    type: http
+    behavior: classical
+    path: "./ruleset/direct_always.yaml"
+    url: https://hk.gh-proxy.org/raw.githubusercontent.com/netcookies/Custom_Clash_Rules/main/rules/Direct_Always.list
+    interval: 28800
+    format: text
+  custom_direct:
+    type: http
+    behavior: classical
+    path: "./ruleset/custom_direct.yaml"
+    url: https://hk.gh-proxy.org/raw.githubusercontent.com/netcookies/Custom_Clash_Rules/main/rules/Custom_Direct.list
+    interval: 28800
+    format: text
+  custom_proxy:
+    type: http
+    behavior: classical
+    path: "./ruleset/custom_proxy.yaml"
+    url: https://hk.gh-proxy.org/raw.githubusercontent.com/netcookies/Custom_Clash_Rules/main/rules/Custom_Proxy.list
+    interval: 28800
+    format: text
+  steam_cdn:
+    type: http
+    behavior: classical
+    path: "./ruleset/steam_cdn.yaml"
+    url: https://hk.gh-proxy.org/raw.githubusercontent.com/netcookies/Custom_Clash_Rules/main/rules/Steam_CDN.list
+    interval: 28800
+    format: text
+  hxmovie:
+    type: http
+    behavior: classical
+    path: "./ruleset/hxmovie.yaml"
+    url: https://hk.gh-proxy.org/raw.githubusercontent.com/netcookies/Custom_Clash_Rules/main/rules/hxmovie.list
+    interval: 28800
+    format: text
+rules:
+- "RULE-SET,always_proxy_ports,\U0001F512 固定代理端口"
+- "RULE-SET,direct_always,\U0001F3AF 全球直连"
+- "GEOSITE,private,\U0001F3AF 全球直连"
+- "GEOIP,private,\U0001F3AF 全球直连,no-resolve"
+- "RULE-SET,custom_direct,\U0001F3AF 全球直连"
+- "RULE-SET,custom_proxy,\U0001F680 手动选择"
+- RULE-SET,appleflow-siri-direct,DIRECT
+- "RULE-SET,appleflow-pcc,\U0001F34E Apple 智能"
+- "GEOSITE,cn,\U0001F3AF 全球直连"
+- "GEOIP,cn,\U0001F3AF 全球直连,no-resolve"
+- "GEOSITE,google-cn,\U0001F3AF 全球直连"
+- "GEOSITE,category-games@cn,\U0001F3AF 全球直连"
+- "RULE-SET,steam_cdn,\U0001F3AF 全球直连"
+- "GEOSITE,category-game-platforms-download,\U0001F3AF 全球直连"
+- "GEOSITE,category-public-tracker,\U0001F3AF 全球直连"
+- "GEOSITE,category-communication,\U0001F4AC 即时通讯"
+- "GEOSITE,category-social-media-!cn,\U0001F310 社交媒体"
+- "GEOSITE,openai,\U0001F916 ChatGPT"
+- "GEOSITE,bing,\U0001F916 Copilot"
+- "GEOSITE,category-ai-!cn,\U0001F916 AI服务"
+- "GEOSITE,github,\U0001F680 GitHub"
+- "GEOSITE,category-speedtest,\U0001F680 测速工具"
+- "GEOSITE,youtube,\U0001F4F9 YouTube"
+- "GEOSITE,apple-tvplus,\U0001F3A5 AppleTV+"
+- "GEOSITE,apple,\U0001F34E 苹果服务"
+- GEOSITE,microsoft,Ⓜ️ 微软服务
+- "GEOSITE,googlefcm,\U0001F4E2 谷歌FCM"
+- "GEOSITE,google,\U0001F1EC 谷歌服务"
+- "GEOSITE,tiktok,\U0001F3B6 TikTok"
+- "GEOSITE,netflix,\U0001F3A5 Netflix"
+- "GEOSITE,disney,\U0001F3A5 DisneyPlus"
+- "GEOSITE,hbo,\U0001F3A5 HBO"
+- "GEOSITE,primevideo,\U0001F3A5 PrimeVideo"
+- "GEOSITE,category-emby,\U0001F3A5 Emby"
+- "GEOSITE,spotify,\U0001F3BB Spotify"
+- "GEOSITE,bahamut,\U0001F4FA Bahamut"
+- "GEOSITE,steam,\U0001F3AE Steam"
+- "GEOSITE,category-games,\U0001F3AE 游戏平台"
+- "GEOSITE,category-entertainment,\U0001F30E 国外媒体"
+- "GEOSITE,category-ecommerce,\U0001F6D2 国外电商"
+- "GEOSITE,gfw,\U0001F680 手动选择"
+- "RULE-SET,hxmovie,\U0001F338 红杏影视"
+- "GEOIP,telegram,\U0001F4AC 即时通讯,no-resolve"
+- "GEOIP,twitter,\U0001F310 社交媒体,no-resolve"
+- "GEOIP,facebook,\U0001F310 社交媒体,no-resolve"
+- "GEOIP,google,\U0001F1EC 谷歌服务,no-resolve"
+- "GEOIP,netflix,\U0001F3A5 Netflix,no-resolve"
+- "GEOIP,cn,\U0001F3AF 全球直连"
+- "MATCH,\U0001F41F 漏网之鱼"
+proxies:
+- name: "\U0001F3E0 家中 Clash"
+  type: http
+  server: 10.20.30.40
+  port: 8080

@@ -36,6 +36,7 @@ jobs:
       - name: Run convert yaml script
         run: |
           bash .github/scripts/convert_yaml.sh
+          ruby .github/scripts/generate_home_yaml.rb
 
       - name: Validate generated files
         run: |
